@@ -803,6 +803,12 @@
     }
     .contact-btn:hover { background: var(--gold); }
     .contact-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .contact-error {
+      display: none; padding: 0.75rem 1rem;
+      background: #fdf0ee; border: 1px solid #e8b4a8;
+      color: #9b3b2a; font-size: 0.85rem;
+      letter-spacing: 0.04em; border-radius: 2px;
+    }
     .contact-success {
       display: none; padding: 0.85rem 1rem;
       background: #eaf3ee; border-left: 3px solid #2a4a3c;
@@ -1303,6 +1309,10 @@
       <img src="photos/p8.jpg" class="contact-right-bg" alt="" />
       <div class="contact-right-label">Write to Us</div>
       <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+        <input type="hidden" name="access_key" value="125cc548-094f-4e3d-8dc2-ee15c75db7fe" />
+        <input type="hidden" name="subject" value="New message from PSAS website" />
+        <input type="hidden" name="from_name" value="PSAS Website" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
         <div class="contact-form-row">
           <div>
             <label for="cf-name">Your Name</label>
@@ -1322,7 +1332,8 @@
           <textarea id="cf-message" name="message" placeholder="Tell us a little about yourself or ask us anything…" required></textarea>
         </div>
         <div class="contact-success" id="contactSuccess">Thank you — we'll be in touch soon.</div>
-        <button type="submit" class="contact-btn">
+        <div class="contact-error" id="contactError">Something went wrong — please try again.</div>
+        <button type="submit" class="contact-btn" id="contactBtn">
           Send Message
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
@@ -1367,13 +1378,40 @@
     btn.classList.toggle('visible', window.scrollY > 400);
   }, { passive: true });
 
-  function submitForm(e) {
+  async function submitForm(e) {
     e.preventDefault();
-    const form = document.getElementById('contactForm');
+    const form    = document.getElementById('contactForm');
+    const btn     = document.getElementById('contactBtn');
     const success = document.getElementById('contactSuccess');
-    success.style.display = 'block';
-    form.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
-    form.querySelector('.contact-btn').style.display = 'none';
+    const error   = document.getElementById('contactError');
+
+    // Reset state
+    success.style.display = 'none';
+    error.style.display   = 'none';
+    btn.disabled = true;
+    btn.innerHTML = 'Sending… <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+    try {
+      const res  = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        success.style.display = 'block';
+        form.querySelectorAll('input:not([type=hidden]), textarea, select').forEach(el => el.disabled = true);
+        btn.style.display = 'none';
+      } else {
+        error.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+      }
+    } catch (err) {
+      error.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    }
   }
 </script>
 
