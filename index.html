@@ -66,7 +66,9 @@
       color: var(--ink);
       text-decoration: none;
       letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 9px;
     }
+    .nav-logo-mark { flex-shrink: 0; display: block; }
 
     .nav-right {
       display: flex; align-items: center; gap: 2.5rem;
@@ -508,6 +510,69 @@
       gap: 0;
       border: 1px solid var(--rule);
       margin-top: 3.5rem;
+    }
+
+    /* ── Next Event Banner ── */
+    .next-event-banner {
+      border: 1px solid var(--rule);
+      border-bottom: none;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+    }
+    .neb-date-block {
+      background: var(--ink);
+      padding: 2.5rem 2.75rem;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-width: 160px; text-align: center;
+    }
+    .neb-month {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 400;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold-lt); margin-bottom: 0.5rem;
+    }
+    .neb-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; font-weight: 300; line-height: 1;
+      color: var(--cream);
+    }
+    .neb-year {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 300;
+      letter-spacing: 0.2em; color: rgba(238,232,220,0.45);
+      margin-top: 0.4rem;
+    }
+    .neb-body {
+      padding: 2.5rem 3rem;
+      border-left: 1px solid var(--rule);
+    }
+    .neb-label {
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; display: block;
+    }
+    .neb-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem; font-weight: 400;
+      color: var(--ink); line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .neb-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
+      margin-bottom: 1.1rem;
+    }
+    .neb-meta-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem; font-weight: 300;
+      color: var(--mid); display: flex; align-items: center; gap: 0.45rem;
+    }
+    .neb-meta-item svg { opacity: 0.5; flex-shrink: 0; }
+    .neb-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: var(--mid); line-height: 1.75;
     }
 
     .event-card {
@@ -961,7 +1026,18 @@
       <li><a href="#schools">Schools</a></li>
       <li><a href="#events">Events</a></li>
     </ul>
-    <a href="#" class="nav-wordmark">Prep School Alumni Society</a>
+    <a href="#" class="nav-wordmark">
+      <svg width="28" height="28" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg" class="nav-logo-mark">
+        <circle cx="41" cy="41" r="38" stroke="#b85c38" stroke-width="1.2"/>
+        <circle cx="41" cy="3"  r="3.2" fill="#b85c38"/>
+        <circle cx="79" cy="41" r="3.2" fill="#b85c38"/>
+        <circle cx="41" cy="79" r="3.2" fill="#b85c38"/>
+        <circle cx="3"  cy="41" r="3.2" fill="#b85c38"/>
+        <polygon points="41,17 65,41 41,65 17,41" stroke="#b85c38" stroke-width="1.2" fill="none"/>
+        <text x="41" y="56" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="40" font-weight="300" fill="#b85c38">P</text>
+      </svg>
+      Prep School Alumni Society
+    </a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#mission">Mission</a></li>
@@ -1197,6 +1273,31 @@
   <div class="section-inner">
     <span class="tag">Events &amp; Gatherings</span>
     <h2 class="display" style="margin-top:0.75rem; margin-bottom:0;">How we come together</h2>
+
+    <!-- Next Event Banner -->
+    <div class="next-event-banner">
+      <div class="neb-date-block">
+        <div class="neb-month">March</div>
+        <div class="neb-day">17</div>
+        <div class="neb-year">2026</div>
+      </div>
+      <div class="neb-body">
+        <span class="neb-label">Next Event</span>
+        <div class="neb-title">An Evening with Dodd Loomis &amp; the New Orleans Film Society</div>
+        <div class="neb-meta">
+          <div class="neb-meta-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Tuesday, March 17 &nbsp;&middot;&nbsp; 5:30 – 7:00 pm
+          </div>
+          <div class="neb-meta-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            The Gilded Perch &nbsp;&middot;&nbsp; 7004 St. Charles Ave.
+          </div>
+        </div>
+        <p class="neb-desc">Dodd Loomis (SPS '98), Executive Director of the New Orleans Film Society, joins us for an evening of conversation — including a preview of the upcoming French Film Festival, opening March 19th.</p>
+      </div>
+    </div>
+
     <div class="events-grid">
       <div class="event-card">
         <div class="event-n">01</div>
