@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prep School Alumni Society | New Orleans</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0e1a17;
+      --ink:     #1b2e28;
+      --gold:    #b85c38;
+      --gold-lt: #d47a5a;
+      --cream:   #eee8dc;
+      --warm:    #f7f4ef;
+      --white:   #ffffff;
+      --mid:     #364f49;
+      --light:   #4e6b64;
+      --rule:    #d8d3c9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--warm);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: 60px;
+      display: flex; align-items: center;
+      padding: 0 2.5rem;
+      transition: background 0.35s, border-color 0.35s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(247, 244, 239, 0.97);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--rule);
+    }
+
+    .nav-inner {
+      width: 100%; display: flex;
+      align-items: center; justify-content: space-between;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+      opacity: 0.5; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 400; font-style: italic;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-right {
+      display: flex; align-items: center; gap: 2.5rem;
+    }
+
+    .nav-join {
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--white); background: #2a4a3c;
+      text-decoration: none;
+      padding: 0.55rem 1.4rem;
+      transition: background 0.2s;
+    }
+    .nav-join:hover { background: var(--gold); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding: 60px 2.5rem 0;
+      display: flex; flex-direction: column;
+    }
+
+    .hero-top {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-text {
+      padding: 5rem 4rem 4rem 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-right: 1px solid var(--rule);
+    }
+
+    .hero-kicker {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3rem;
+    }
+    .hero-kicker-dot {
+      width: 6px; height: 6px;
+      background: var(--gold); border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 6rem);
+      font-weight: 300; line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 0.9em;
+    }
+    .hero-headline .hl-line {
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .hero-headline .hl-line:nth-child(1) { padding-left: 0; color: var(--ink); }
+    .hero-headline .hl-line:nth-child(2) { padding-left: 1.8rem; color: #2a4a3c; }
+    .hero-headline .hl-line:nth-child(3) { padding-left: 7rem; color: var(--gold); }
+    .hero-headline .hl-line:nth-child(4) { padding-left: 10.5rem; font-style: italic; color: var(--gold-lt); }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+
+    .hero-next-event {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      margin-top: 2rem;
+      padding: 0.75rem 1.6rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: background 0.22s;
+    }
+    .hero-next-event:hover { background: var(--gold); }
+    .hero-next-event svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    .hero-bottom-bar {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero-est {
+      font-size: 0.58rem; font-weight: 400;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--light);
+    }
+
+    .hero-scroll {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .hero-scroll:hover { color: var(--ink); }
+    .hero-scroll-icon {
+      width: 28px; height: 28px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-scroll-icon svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; fill: none; stroke-width: 1.5;
+    }
+
+    .hero-image-panel {
+      display: grid;
+      grid-template-columns: 5fr 3fr 2fr;
+      grid-template-rows: 1fr 1fr;
+      overflow: hidden;
+      gap: 3px;
+      background: var(--rule);
+    }
+    .hero-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-img.tall  { grid-column: 1; grid-row: 1 / 3; }
+    .hero-img.wide  { grid-column: 2 / 4; grid-row: 1; }
+    .hero-img.sm1   { grid-column: 2; grid-row: 2; }
+    .hero-img.sm2   { grid-column: 3; grid-row: 2; }
+    .hero-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(1.04);
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .hero-img:hover img {
+      transform: scale(1.04);
+    }
+    .hero-image-caption {
+      position: absolute; bottom: 1.2rem; left: 1.2rem;
+      font-size: 0.52rem; font-weight: 400;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      background: rgba(13,26,23,0.35);
+      padding: 0.25rem 0.6rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ─── WELCOME BANNER ─── */
+    .welcome-banner {
+      background: #1b2e28;
+      padding: 2.2rem 2.5rem;
+      display: flex; align-items: center;
+      gap: 3rem;
+    }
+
+    .welcome-badge {
+      background: var(--gold-lt);
+      color: var(--white);
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .welcome-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-style: italic;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.4;
+    }
+
+    .welcome-text strong {
+      font-style: normal; font-weight: 600;
+      color: var(--white);
+    }
+
+    .welcome-cta {
+      margin-left: auto;
+      font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-lt);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex; align-items: center; gap: 0.6rem;
+      border-bottom: 1px solid rgba(185,142,40,0.4);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .welcome-cta:hover { color: var(--white); }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      overflow: hidden;
+      background: var(--cream);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.85rem 0;
+    }
+    .ticker-track {
+      display: flex; width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      display: flex; align-items: center; gap: 2rem;
+      padding: 0 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; font-style: italic;
+      color: var(--mid);
+      white-space: nowrap;
+    }
+    .ticker-sep {
+      color: var(--gold); font-style: normal;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION BASE ─── */
+    .section { padding: 6rem 2.5rem; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+
+    .tag {
+      font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300; line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--black);
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--warm); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr 300px;
+      gap: 0;
+      border: 1px solid var(--rule);
+      margin-top: 3.5rem;
+    }
+    .about-event-photo {
+      border-left: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .about-event-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .about-event-photo:hover img { transform: scale(1.04); }
+
+    .about-sidebar {
+      border-right: 1px solid var(--rule);
+      padding: 3rem;
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .about-sidebar-img {
+      width: 100%; aspect-ratio: 4/5;
+      object-fit: cover;
+      margin-bottom: 2rem;
+    }
+
+    .about-sidebar-label {
+      font-size: 0.55rem; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-sidebar-stat {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300;
+      color: var(--ink); line-height: 1;
+    }
+
+    .about-sidebar-desc {
+      font-size: 0.75rem; color: var(--mid);
+      line-height: 1.65; margin-top: 0.3rem;
+    }
+
+    .about-sidebar-divider {
+      height: 1px; background: var(--rule);
+      margin: 1.5rem 0;
+    }
+
+    .about-main {
+      padding: 3rem;
+    }
+
+    .about-main .tag { margin-bottom: 1.4rem; display: block; }
+    .about-main .display { margin-bottom: 2.5rem; }
+
+    .about-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; line-height: 1.85;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    /* ─── SCHOOLS ─── */
+    #schools { background: var(--cream); }
+
+    .schools-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+
+    .schools-top .display { margin-top: 0.75rem; }
+
+    .schools-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-style: italic;
+      color: var(--mid); line-height: 1.75;
+    }
+
+    /* All-welcome callout */
+    .all-welcome {
+      background: var(--warm);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .all-welcome-icon {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-style: italic;
+      color: var(--gold); flex-shrink: 0;
+    }
+    .all-welcome-text strong {
+      display: block;
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 0.2rem;
+    }
+    .all-welcome-text span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: var(--mid);
+    }
+
+    .schools-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .schools-table thead tr {
+      border-bottom: 2px solid var(--ink);
+    }
+    .schools-table th {
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--light);
+      padding: 0.6rem 1rem 0.6rem 0;
+      text-align: left;
+    }
+    .schools-table th:last-child { padding-right: 0; }
+    .schools-table td {
+      padding: 1.35rem 1rem 1.35rem 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+    .schools-table td:last-child { padding-right: 0; }
+    .schools-table tr:last-child td { border-bottom: none; }
+
+    .school-idx {
+      font-size: 0.6rem; color: var(--gold);
+      font-weight: 500; letter-spacing: 0.1em;
+    }
+    .school-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; color: var(--ink);
+    }
+    .school-l {
+      font-size: 0.68rem; color: var(--light);
+      letter-spacing: 0.05em;
+    }
+    .school-f {
+      font-size: 0.65rem; color: var(--mid);
+    }
+
+    .schools-table tr.all-row td { background: var(--cream); }
+    .schools-table tr.all-row .school-n {
+      font-style: italic; color: var(--gold-lt);
+    }
+
+    /* ─── PHOTO STRIP ─── */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 260px;
+      overflow: hidden;
+    }
+    .photo-strip-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-strip-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(1.04);
+      transition: transform 0.5s;
+    }
+    .photo-strip-item:hover img {
+      transform: scale(1.04);
+    }
+    .photo-strip-item + .photo-strip-item {
+      border-left: 3px solid var(--warm);
+    }
+
+    /* ─── EVENTS ─── */
+    #events { background: var(--warm); }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--rule);
+      margin-top: 3.5rem;
+    }
+
+    .event-card {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--rule);
+      position: relative;
+    }
+    .event-card:last-child { border-right: none; }
+
+    .event-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem; font-weight: 300; font-style: italic;
+      color: rgba(14,26,23,0.06);
+      line-height: 1; margin-bottom: 1.5rem;
+    }
+
+    .event-freq {
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400;
+      color: var(--ink); line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .event-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: var(--mid); line-height: 1.75;
+    }
+
+    .events-footer {
+      background: var(--ink);
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .ef-label {
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+
+    .ef-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); }
+
+    .ef-venues { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+    .ef-venue {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic;
+      color: rgba(255,255,255,0.55);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ef-venue::before {
+      content: '';
+      width: 3px; height: 3px;
+      background: var(--gold); border-radius: 50%;
+    }
+
+    /* ─── OPEN MEMBERSHIP ─── */
+    #open {
+      background: #2a4a3c;
+      background-image: url('photos/p4.jpg');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: multiply;
+      padding: 5rem 2.5rem;
+    }
+
+    .open-inner {
+      max-width: 1300px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 320px;
+      gap: 4rem; align-items: center;
+    }
+    .open-photo {
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.12);
+      height: 440px;
+      flex-shrink: 0;
+    }
+    .open-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.6s ease;
+      filter: brightness(0.9) saturate(0.85);
+    }
+    .open-photo:hover img { transform: scale(1.04); }
+
+    .open-tag {
+      font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.25rem;
+    }
+
+    .open-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 300; line-height: 1.1;
+      color: #f0ebe1;
+      letter-spacing: -0.01em;
+    }
+
+    .open-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic;
+      color: rgba(240,235,225,0.75); line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .open-schools-list {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 2rem;
+    }
+
+    .open-school {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(240,235,225,0.65);
+    }
+    .open-school::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: rgba(184,92,56,0.7); border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .open-school.all {
+      font-style: italic; font-weight: 400;
+      color: #f0ebe1;
+      grid-column: 1 / -1;
+      font-size: 1.1rem;
+    }
+    .open-school.all::before { background: var(--gold-lt); }
+
+    .open-cta-block { margin-top: 3rem; }
+
+    .open-cta {
+      display: inline-flex; align-items: center; gap: 0.85rem;
+      background: var(--gold); color: var(--white);
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .open-cta:hover { background: #f0ebe1; color: var(--ink); }
+    .open-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    /* ─── MISSION ─── */
+    #mission {
+      background: #0e1a17;
+      padding: 8rem 2.5rem;
+    }
+
+    .mission-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .mission-left .tag { color: rgba(255,255,255,0.3); margin-bottom: 2rem; display: block; }
+
+    .mission-pillars { display: flex; flex-direction: column; gap: 0; }
+    .mission-pillar {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .mission-pillar:last-child { border-bottom: none; }
+    .mp-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--gold-lt);
+    }
+    .mp-desc {
+      font-size: 0.7rem; color: rgba(255,255,255,0.3);
+      line-height: 1.6; margin-top: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .mission-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 300; font-style: italic;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      position: relative;
+      padding-top: 1rem;
+    }
+    .mission-quote::before {
+      content: '\201C';
+      font-size: 6rem; line-height: 0;
+      color: var(--gold-lt); opacity: 0.35;
+      position: absolute; top: 0.5rem; left: -0.1em;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--warm); padding: 7rem 2.5rem; }
+
+    .contact-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--rule);
+    }
+
+    .contact-left {
+      padding: 4rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .contact-left .tag { display: block; margin-bottom: 1.5rem; }
+    .contact-left .display { margin-bottom: 1.75rem; }
+
+    .contact-left p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem; font-style: italic;
+      color: var(--mid); line-height: 1.8;
+    }
+
+    .contact-right {
+      padding: 3rem 4rem;
+      background: var(--cream);
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-right-bg {
+      position: absolute;
+      bottom: -10px; right: -10px;
+      width: 75%;
+      opacity: 0.12;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .contact-right-label {
+      font-size: 0.55rem; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--light);
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .contact-form label {
+      font-size: 0.5rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mid); display: block; margin-bottom: 0.3rem;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 0.65rem 0.85rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      appearance: none;
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus { border-color: var(--gold); }
+    .contact-form textarea { resize: vertical; min-height: 80px; }
+    .contact-form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238fa099'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; padding-right: 2rem; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 0.85rem;
+      background: #2a4a3c; color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      padding: 0.9rem 2rem; align-self: flex-start;
+      transition: background 0.22s;
+    }
+    .contact-btn:hover { background: var(--gold); }
+    .contact-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .contact-success {
+      display: none; padding: 0.85rem 1rem;
+      background: #eaf3ee; border-left: 3px solid #2a4a3c;
+      font-size: 0.72rem; color: #2a4a3c;
+      font-style: italic; font-family: 'Cormorant Garamond', serif;
+    }
+
+    .contact-note {
+      font-size: 0.7rem; color: var(--light);
+      line-height: 1.6; font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0e1a17;
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .footer-brand {
+      display: flex; align-items: baseline; gap: 0.75rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; font-style: italic;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-sep { color: rgba(255,255,255,0.15); }
+    .footer-city {
+      font-size: 0.55rem; font-weight: 300;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+
+    .footer-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+    }
+    .footer-fb {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-fb:hover { color: #4e82d0; }
+    .footer-fb svg { flex-shrink: 0; opacity: 0.7; transition: opacity 0.2s ease; }
+    .footer-fb:hover svg { opacity: 1; }
+
+    .contact-fb {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      margin-top: 1.2rem;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .contact-fb:hover { color: #4e82d0; }
+
+    .footer-copy {
+      font-size: 0.55rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .hero-image-panel { height: 45vh; }
+      .hero-text { border-right: none; border-bottom: 1px solid var(--rule); padding: 4rem 0 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-event-photo { display: none; }
+      .about-sidebar { border-right: none; border-bottom: 1px solid var(--rule); flex-direction: row; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+      .about-sidebar-img { width: 200px; flex-shrink: 0; }
+      .schools-top { grid-template-columns: 1fr; gap: 1.5rem; }
+      .events-grid { grid-template-columns: 1fr; }
+      .event-card { border-right: none; border-bottom: 1px solid var(--rule); }
+      .event-card:last-child { border-bottom: none; }
+      .open-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .open-photo { display: none; }
+      .mission-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--rule); }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .section { padding: 4rem 1.5rem; }
+      #open, #mission, #contact { padding: 4rem 1.5rem; }
+      .about-sidebar { flex-direction: column; }
+      .about-sidebar-img { width: 100%; }
+      .welcome-banner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .welcome-cta { margin-left: 0; }
+      .schools-table { font-size: 0.9rem; }
+      footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+    }
+  /* ─── BACK TO TOP ─── */
+  #back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+    pointer-events: none;
+  }
+  #back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  #back-to-top:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+  #back-to-top svg {
+    width: 10px; height: 10px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+  }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#schools">Schools</a></li>
+      <li><a href="#events">Events</a></li>
+    </ul>
+    <a href="#" class="nav-wordmark">Prep School Alumni Society</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#open">Membership</a></li>
+      </ul>
+      <a href="#contact" class="nav-join">Join Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="hero-top">
+    <div class="hero-text">
+      <div>
+        <div class="hero-kicker">
+          <div class="hero-kicker-dot"></div>
+          New Orleans, Louisiana
+        </div>
+        <h1 class="hero-headline">
+          <span class="hl-line">Prep</span>
+          <span class="hl-line">School</span>
+          <span class="hl-line">Alumni</span>
+          <span class="hl-line">Society</span>
+        </h1>
+        <a href="#events" class="hero-next-event">
+          Next Event
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+      </div>
+      <div class="hero-bottom-bar">
+        <span class="hero-est">Est. Circa 2012</span>
+        <a href="#about" class="hero-scroll">
+          Discover
+          <span class="hero-scroll-icon">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-image-panel">
+      <div class="hero-img tall">
+        <img src="photos/p6.jpg" alt="Students on boarding school campus" />
+      </div>
+      <div class="hero-img wide">
+        <img src="photos/p7.jpg" alt="Boarding school clock tower building" />
+      </div>
+      <div class="hero-img sm1">
+        <img src="photos/p1.jpg" alt="Boarding school library interior" />
+      </div>
+      <div class="hero-img sm2">
+        <img src="photos/p2.jpg" alt="Boarding school campus at dusk" />
+        <span class="hero-image-caption">Our campuses</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── WELCOME BANNER ─── -->
+<div class="welcome-banner">
+  <span class="welcome-badge">Open to All</span>
+  <p class="welcome-text">
+    Alumni of <strong>every boarding school</strong> are warmly invited to join, connect, and participate in our society — regardless of school or graduating year.
+  </p>
+  <a href="#open" class="welcome-cta">
+    Learn about membership &rarr;
+  </a>
+</div>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <!-- duplicated for seamless loop -->
+    <span class="ticker-item">Choate Rosemary Hall <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Groton School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Kent School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Lawrenceville School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Middlesex School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Phillips Academy Andover <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Phillips Exeter Academy <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">St. Paul's School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">And All Boarding Schools <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Choate Rosemary Hall <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Groton School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Kent School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Lawrenceville School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Middlesex School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Phillips Academy Andover <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">Phillips Exeter Academy <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">St. Paul's School <span class="ticker-sep">&middot;</span></span>
+    <span class="ticker-item">And All Boarding Schools <span class="ticker-sep">&middot;</span></span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-sidebar">
+        <img
+          class="about-sidebar-img"
+          src="photos/photo10.jpg"
+          alt="PSAS alumni dinner in New Orleans"
+        />
+        <div class="about-sidebar-divider"></div>
+        <div>
+          <div class="about-sidebar-label">Founded</div>
+          <div class="about-sidebar-stat">2012</div>
+          <div class="about-sidebar-desc">Connecting boarding school alumni in New Orleans for over a decade.</div>
+        </div>
+        <div class="about-sidebar-divider"></div>
+        <div>
+          <div class="about-sidebar-label">Based In</div>
+          <div class="about-sidebar-stat">NOLA</div>
+          <div class="about-sidebar-desc">New Orleans, Louisiana — the Crescent City.</div>
+        </div>
+      </div>
+      <div class="about-main">
+        <span class="tag">Who We Are</span>
+        <h2 class="display">A community bound<br/>by shared tradition</h2>
+        <div class="about-body">
+          <p>The Prep School Alumni Society of New Orleans was founded circa 2012 to bring together boarding school graduates who now call Louisiana home. We are a community of men and women bound by shared traditions, rigorous academic foundations, and an enduring appreciation for the boarding school experience.</p>
+          <p>Whether you attended Choate, Exeter, Andover, Groton, or any boarding school across the country, our society offers a natural home for connection, camaraderie, and community in the heart of New Orleans.</p>
+          <p>We host gatherings throughout the year — from intimate dinners to lively social events — giving alumni the opportunity to reconnect with old classmates, forge new friendships, and celebrate the ties that bind us across campuses and graduating classes.</p>
+        </div>
+      </div>
+      <div class="about-event-photo">
+        <img src="photos/gallery_event.jpg" alt="PSAS alumni gathering at a New Orleans gallery event" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCHOOLS ─── -->
+<section class="section" id="schools">
+  <div class="section-inner">
+    <div class="schools-top">
+      <div>
+        <span class="tag">Member Schools</span>
+        <h2 class="display">A community<br/>across campuses</h2>
+      </div>
+      <p class="schools-note">Our founding membership includes alumni from some of the most storied boarding schools in the country — and we warmly welcome graduates of every boarding school, near and far.</p>
+    </div>
+
+    <div class="all-welcome">
+      <div class="all-welcome-icon">&#10038;</div>
+      <div class="all-welcome-text">
+        <strong>Open Membership — All Boarding Schools Welcome</strong>
+        <span>You don't need to have attended one of the schools listed below. If you graduated from any boarding school and live in or around New Orleans, this community is for you.</span>
+      </div>
+    </div>
+
+    <table class="schools-table">
+      <thead>
+        <tr>
+          <th style="width:40px"></th>
+          <th>School</th>
+          <th>Location</th>
+          <th>Est.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="school-idx">01</span></td>
+          <td><span class="school-n">Choate Rosemary Hall</span></td>
+          <td><span class="school-l">Wallingford, Connecticut</span></td>
+          <td><span class="school-f">1890</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">02</span></td>
+          <td><span class="school-n">Groton School</span></td>
+          <td><span class="school-l">Groton, Massachusetts</span></td>
+          <td><span class="school-f">1884</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">03</span></td>
+          <td><span class="school-n">Kent School</span></td>
+          <td><span class="school-l">Kent, Connecticut</span></td>
+          <td><span class="school-f">1906</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">04</span></td>
+          <td><span class="school-n">Lawrenceville School</span></td>
+          <td><span class="school-l">Lawrenceville, New Jersey</span></td>
+          <td><span class="school-f">1810</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">05</span></td>
+          <td><span class="school-n">Middlesex School</span></td>
+          <td><span class="school-l">Concord, Massachusetts</span></td>
+          <td><span class="school-f">1901</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">06</span></td>
+          <td><span class="school-n">Phillips Academy Andover</span></td>
+          <td><span class="school-l">Andover, Massachusetts</span></td>
+          <td><span class="school-f">1778</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">07</span></td>
+          <td><span class="school-n">Phillips Exeter Academy</span></td>
+          <td><span class="school-l">Exeter, New Hampshire</span></td>
+          <td><span class="school-f">1781</span></td>
+        </tr>
+        <tr>
+          <td><span class="school-idx">08</span></td>
+          <td><span class="school-n">St. Paul's School</span></td>
+          <td><span class="school-l">Concord, New Hampshire</span></td>
+          <td><span class="school-f">1856</span></td>
+        </tr>
+        <tr class="all-row">
+          <td><span class="school-idx">+</span></td>
+          <td><span class="school-n">All Other Boarding Schools</span></td>
+          <td><span class="school-l">Anywhere</span></td>
+          <td><span class="school-f">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── CAMPUS PHOTO STRIP ─── -->
+<div class="photo-strip" aria-hidden="true">
+  <div class="photo-strip-item"><img src="photos/p4.jpg"  alt="Boarding school campus quad at dusk" /></div>
+  <div class="photo-strip-item"><img src="photos/p3.jpg"  alt="Aerial campus view" /></div>
+  <div class="photo-strip-item"><img src="photos/p8.jpg"  alt="Boarding school campus building" /></div>
+  <div class="photo-strip-item"><img src="photos/p5.jpg"  alt="Boarding school campus" /></div>
+  <div class="photo-strip-item"><img src="photos/p2.jpg"  alt="Boarding school campus at dusk" /></div>
+</div>
+
+<!-- ─── EVENTS ─── -->
+<section class="section" id="events">
+  <div class="section-inner">
+    <span class="tag">Events &amp; Gatherings</span>
+    <h2 class="display" style="margin-top:0.75rem; margin-bottom:0;">How we come together</h2>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-n">01</div>
+        <div class="event-freq">Quarterly</div>
+        <div class="event-name">Social &amp; Networking Events</div>
+        <p class="event-desc">Four times a year, we gather for social and networking events — a chance to catch up, make new connections, and enjoy the company of fellow alumni from all schools and graduating years.</p>
+      </div>
+      <div class="event-card">
+        <div class="event-n">02</div>
+        <div class="event-freq">Annual &middot; Holiday Season</div>
+        <div class="event-name">Holiday Dinner</div>
+        <p class="event-desc">Each year we celebrate the holiday season with a special dinner — a cherished tradition bringing our community together for an evening of warmth, fellowship, and good cheer.</p>
+      </div>
+      <div class="event-card">
+        <div class="event-n">03</div>
+        <div class="event-freq">Annual &middot; Late Summer</div>
+        <div class="event-name">Summer Send-Off</div>
+        <p class="event-desc">Before the fall term begins, we host a summer gathering for alumni, incoming students, and families — a warm welcome to the boarding school community and a celebration of what lies ahead.</p>
+      </div>
+    </div>
+    <div style="overflow:hidden; height:280px; border:1px solid var(--rule); border-top:none; margin-top:0;">
+      <img src="photos/photo8.jpg" alt="Alumni socializing at a PSAS event" style="width:100%; height:100%; object-fit:cover; object-position:center 30%;" />
+    </div>
+    <div class="events-footer">
+      <span class="ef-label">Past Venues</span>
+      <div class="ef-sep"></div>
+      <div class="ef-venues">
+        <span class="ef-venue">Alumni Homes</span>
+        <span class="ef-venue">New Orleans Restaurants</span>
+        <span class="ef-venue">Tours of Places of Interest</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OPEN MEMBERSHIP ─── -->
+<section id="open">
+  <div class="open-inner">
+    <div>
+      <p class="open-tag">Membership</p>
+      <h2 class="open-headline">Every boarding<br/>school. One city.<br/>One community.</h2>
+    </div>
+    <div>
+      <p class="open-body">
+        Our doors are open to graduates of any boarding school — not only those listed here. If you attended a boarding school anywhere in the country and now live in or near New Orleans, we want you to be part of this community.
+      </p>
+      <div class="open-schools-list">
+        <span class="open-school">Choate Rosemary Hall</span>
+        <span class="open-school">Groton School</span>
+        <span class="open-school">Kent School</span>
+        <span class="open-school">Lawrenceville School</span>
+        <span class="open-school">Middlesex School</span>
+        <span class="open-school">Phillips Academy Andover</span>
+        <span class="open-school">Phillips Exeter Academy</span>
+        <span class="open-school">St. Paul's School</span>
+        <span class="open-school all">&#43; All other boarding school alumni welcome</span>
+      </div>
+      <div class="open-cta-block">
+        <a href="#contact" class="open-cta">
+          Get in Touch
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="open-photo">
+      <img src="photos/gallery_event.jpg" alt="PSAS alumni gathering at a New Orleans gallery event" />
+    </div>
+  </div>
+</section>
+
+<!-- ─── MISSION ─── -->
+<section id="mission">
+  <div class="mission-inner">
+    <div class="mission-left">
+      <span class="tag">Our Mission</span>
+      <div class="mission-pillars">
+        <div class="mission-pillar">
+          <div class="mp-word">Tradition</div>
+          <div class="mp-desc">Honoring the values and excellence of the boarding school experience</div>
+        </div>
+        <div class="mission-pillar">
+          <div class="mp-word">Community</div>
+          <div class="mp-desc">Building lasting bonds among alumni in New Orleans and beyond</div>
+        </div>
+        <div class="mission-pillar">
+          <div class="mp-word">Connection</div>
+          <div class="mp-desc">Bringing together graduates across schools, years, and generations</div>
+        </div>
+        <div class="mission-pillar">
+          <div class="mp-word">Inclusion</div>
+          <div class="mp-desc">Welcoming alumni of every boarding school, background, and graduating class</div>
+        </div>
+      </div>
+    </div>
+    <blockquote class="mission-quote">
+      "To foster lasting friendships and a vibrant community among boarding school alumni who have made New Orleans their home — honoring the traditions of our schools while embracing the spirit of our city."
+    </blockquote>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <span class="tag">Get Involved</span>
+      <h2 class="display">Join the<br/>Society</h2>
+      <p>Are you a boarding school graduate living in New Orleans or the surrounding area? We welcome alumni from every school. Reach out to learn more about upcoming events and how to become part of our growing community.</p>
+    </div>
+    <div class="contact-right">
+      <img src="photos/p8.jpg" class="contact-right-bg" alt="" />
+      <div class="contact-right-label">Write to Us</div>
+      <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+        <div class="contact-form-row">
+          <div>
+            <label for="cf-name">Your Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Full name" required />
+          </div>
+          <div>
+            <label for="cf-email">Email Address</label>
+            <input type="email" id="cf-email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div>
+          <label for="cf-school">Your Boarding School</label>
+          <input type="text" id="cf-school" name="school" placeholder="e.g. Phillips Exeter, Hotchkiss…" />
+        </div>
+        <div>
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" placeholder="Tell us a little about yourself or ask us anything…" required></textarea>
+        </div>
+        <div class="contact-success" id="contactSuccess">Thank you — we'll be in touch soon.</div>
+        <button type="submit" class="contact-btn">
+          Send Message
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <a href="https://www.facebook.com/profile.php?id=100069964790526" target="_blank" rel="noopener" class="contact-fb">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Find us on Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-name">Prep School Alumni Society</span>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-city">New Orleans, Louisiana</span>
+  </div>
+  <div class="footer-right">
+    <a href="https://www.facebook.com/profile.php?id=100069964790526" target="_blank" rel="noopener" class="footer-fb" aria-label="Find us on Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Find us on Facebook
+    </a>
+    <span class="footer-copy">&copy; 2026 &nbsp;&middot;&nbsp; Est. Circa 2012</span>
+  </div>
+</footer>
+
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 10 10"><polyline points="1,7 5,3 9,7"/></svg>
+  Top
+</button>
+
+<script>
+  const nav = document.getElementById('nav');
+  const sync = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+
+  const btn = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+
+  function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('contactSuccess');
+    success.style.display = 'block';
+    form.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
+    form.querySelector('.contact-btn').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
