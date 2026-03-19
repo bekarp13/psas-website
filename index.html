@@ -66,9 +66,7 @@
       color: var(--ink);
       text-decoration: none;
       letter-spacing: 0.04em;
-      display: flex; align-items: center; gap: 9px;
     }
-    .nav-logo-mark { flex-shrink: 0; display: block; }
 
     .nav-right {
       display: flex; align-items: center; gap: 2.5rem;
@@ -512,69 +510,6 @@
       margin-top: 3.5rem;
     }
 
-    /* ── Next Event Banner ── */
-    .next-event-banner {
-      border: 1px solid var(--rule);
-      border-bottom: none;
-      margin-top: 3rem;
-      display: grid;
-      grid-template-columns: auto 1fr;
-    }
-    .neb-date-block {
-      background: var(--ink);
-      padding: 2.5rem 2.75rem;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      min-width: 160px; text-align: center;
-    }
-    .neb-month {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.6rem; font-weight: 400;
-      letter-spacing: 0.32em; text-transform: uppercase;
-      color: var(--gold-lt); margin-bottom: 0.5rem;
-    }
-    .neb-day {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 4rem; font-weight: 300; line-height: 1;
-      color: var(--cream);
-    }
-    .neb-year {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.6rem; font-weight: 300;
-      letter-spacing: 0.2em; color: rgba(238,232,220,0.45);
-      margin-top: 0.4rem;
-    }
-    .neb-body {
-      padding: 2.5rem 3rem;
-      border-left: 1px solid var(--rule);
-    }
-    .neb-label {
-      font-size: 0.55rem; font-weight: 600;
-      letter-spacing: 0.32em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1rem; display: block;
-    }
-    .neb-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem; font-weight: 400;
-      color: var(--ink); line-height: 1.25;
-      margin-bottom: 1rem;
-    }
-    .neb-meta {
-      display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
-      margin-bottom: 1.1rem;
-    }
-    .neb-meta-item {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem; font-weight: 300;
-      color: var(--mid); display: flex; align-items: center; gap: 0.45rem;
-    }
-    .neb-meta-item svg { opacity: 0.5; flex-shrink: 0; }
-    .neb-desc {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem; font-style: italic;
-      color: var(--mid); line-height: 1.75;
-    }
-
     .event-card {
       padding: 3rem 2.5rem;
       border-right: 1px solid var(--rule);
@@ -636,6 +571,87 @@
       content: '';
       width: 3px; height: 3px;
       background: var(--gold); border-radius: 50%;
+    }
+
+    /* ── Coming Soon Banner ── */
+    .coming-soon-banner {
+      border: 1px solid var(--rule);
+      border-bottom: none;
+      margin-top: 3rem;
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; gap: 2rem;
+      background: var(--warm);
+    }
+    .csb-mark {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border: 1px solid var(--rule); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .csb-mark svg { opacity: 0.35; }
+    .csb-label {
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 0.4rem;
+    }
+    .csb-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 300; font-style: italic;
+      color: var(--mid);
+    }
+
+    /* ── Previous Events ── */
+    .prev-events-block {
+      border: 1px solid var(--rule);
+      border-top: none;
+    }
+    .prev-events-header {
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; gap: 1.25rem;
+    }
+    .prev-events-label {
+      font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--light);
+    }
+    .prev-events-rule { flex: 1; height: 1px; background: var(--rule); }
+    .prev-event-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .prev-event-row:last-child { border-bottom: none; }
+    .per-date {
+      padding: 1.5rem 2rem;
+      border-right: 1px solid var(--rule);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; background: rgba(14,26,23,0.02);
+    }
+    .per-month {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--light);
+      margin-bottom: 0.2rem;
+    }
+    .per-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 300; line-height: 1;
+      color: var(--ink);
+    }
+    .per-body {
+      padding: 1.5rem 2.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .per-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400;
+      color: var(--ink); margin-bottom: 0.35rem;
+    }
+    .per-detail {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem; font-weight: 300;
+      color: var(--light); letter-spacing: 0.03em;
     }
 
     /* ─── OPEN MEMBERSHIP ─── */
@@ -868,12 +884,6 @@
     }
     .contact-btn:hover { background: var(--gold); }
     .contact-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
-    .contact-error {
-      display: none; padding: 0.75rem 1rem;
-      background: #fdf0ee; border: 1px solid #e8b4a8;
-      color: #9b3b2a; font-size: 0.85rem;
-      letter-spacing: 0.04em; border-radius: 2px;
-    }
     .contact-success {
       display: none; padding: 0.85rem 1rem;
       background: #eaf3ee; border-left: 3px solid #2a4a3c;
@@ -1026,18 +1036,7 @@
       <li><a href="#schools">Schools</a></li>
       <li><a href="#events">Events</a></li>
     </ul>
-    <a href="#" class="nav-wordmark">
-      <svg width="28" height="28" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg" class="nav-logo-mark">
-        <circle cx="41" cy="41" r="38" stroke="#b85c38" stroke-width="1.2"/>
-        <circle cx="41" cy="3"  r="3.2" fill="#b85c38"/>
-        <circle cx="79" cy="41" r="3.2" fill="#b85c38"/>
-        <circle cx="41" cy="79" r="3.2" fill="#b85c38"/>
-        <circle cx="3"  cy="41" r="3.2" fill="#b85c38"/>
-        <polygon points="41,17 65,41 41,65 17,41" stroke="#b85c38" stroke-width="1.2" fill="none"/>
-        <text x="41" y="56" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="40" font-weight="300" fill="#b85c38">P</text>
-      </svg>
-      Prep School Alumni Society
-    </a>
+    <a href="#" class="nav-wordmark">Prep School Alumni Society</a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#mission">Mission</a></li>
@@ -1064,7 +1063,7 @@
           <span class="hl-line">Society</span>
         </h1>
         <a href="#events" class="hero-next-event">
-          Next Event
+          Next Event Coming Soon
           <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </a>
       </div>
@@ -1274,27 +1273,32 @@
     <span class="tag">Events &amp; Gatherings</span>
     <h2 class="display" style="margin-top:0.75rem; margin-bottom:0;">How we come together</h2>
 
-    <!-- Next Event Banner -->
-    <div class="next-event-banner">
-      <div class="neb-date-block">
-        <div class="neb-month">March</div>
-        <div class="neb-day">17</div>
-        <div class="neb-year">2026</div>
+    <!-- Coming Soon -->
+    <div class="coming-soon-banner">
+      <div class="csb-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-      <div class="neb-body">
-        <span class="neb-label">Next Event</span>
-        <div class="neb-title">An Evening with Dodd Loomis &amp; the New Orleans Film Society</div>
-        <div class="neb-meta">
-          <div class="neb-meta-item">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Tuesday, March 17 &nbsp;&middot;&nbsp; 5:30 – 7:00 pm
-          </div>
-          <div class="neb-meta-item">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            The Gilded Perch &nbsp;&middot;&nbsp; 7004 St. Charles Ave.
-          </div>
+      <div>
+        <span class="csb-label">Next Event</span>
+        <div class="csb-text">Details coming soon — check back shortly.</div>
+      </div>
+    </div>
+
+    <!-- Previous Events -->
+    <div class="prev-events-block">
+      <div class="prev-events-header">
+        <span class="prev-events-label">Previous Events</span>
+        <div class="prev-events-rule"></div>
+      </div>
+      <div class="prev-event-row">
+        <div class="per-date">
+          <div class="per-month">Mar</div>
+          <div class="per-day">17</div>
         </div>
-        <p class="neb-desc">Dodd Loomis (SPS '98), Executive Director of the New Orleans Film Society, joins us for an evening of conversation — including a preview of the upcoming French Film Festival, opening March 19th.</p>
+        <div class="per-body">
+          <div class="per-title">An Evening with Dodd Loomis &amp; the New Orleans Film Society</div>
+          <div class="per-detail">5:30 – 7:00 pm &nbsp;·&nbsp; The Gilded Perch, 7004 St. Charles Ave. &nbsp;·&nbsp; 2026</div>
+        </div>
       </div>
     </div>
 
@@ -1410,10 +1414,6 @@
       <img src="photos/p8.jpg" class="contact-right-bg" alt="" />
       <div class="contact-right-label">Write to Us</div>
       <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
-        <input type="hidden" name="access_key" value="125cc548-094f-4e3d-8dc2-ee15c75db7fe" />
-        <input type="hidden" name="subject" value="New message from PSAS website" />
-        <input type="hidden" name="from_name" value="PSAS Website" />
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
         <div class="contact-form-row">
           <div>
             <label for="cf-name">Your Name</label>
@@ -1433,8 +1433,7 @@
           <textarea id="cf-message" name="message" placeholder="Tell us a little about yourself or ask us anything…" required></textarea>
         </div>
         <div class="contact-success" id="contactSuccess">Thank you — we'll be in touch soon.</div>
-        <div class="contact-error" id="contactError">Something went wrong — please try again.</div>
-        <button type="submit" class="contact-btn" id="contactBtn">
+        <button type="submit" class="contact-btn">
           Send Message
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
@@ -1479,40 +1478,13 @@
     btn.classList.toggle('visible', window.scrollY > 400);
   }, { passive: true });
 
-  async function submitForm(e) {
+  function submitForm(e) {
     e.preventDefault();
-    const form    = document.getElementById('contactForm');
-    const btn     = document.getElementById('contactBtn');
+    const form = document.getElementById('contactForm');
     const success = document.getElementById('contactSuccess');
-    const error   = document.getElementById('contactError');
-
-    // Reset state
-    success.style.display = 'none';
-    error.style.display   = 'none';
-    btn.disabled = true;
-    btn.innerHTML = 'Sending… <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-
-    try {
-      const res  = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: new FormData(form)
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        success.style.display = 'block';
-        form.querySelectorAll('input:not([type=hidden]), textarea, select').forEach(el => el.disabled = true);
-        btn.style.display = 'none';
-      } else {
-        error.style.display = 'block';
-        btn.disabled = false;
-        btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-      }
-    } catch (err) {
-      error.style.display = 'block';
-      btn.disabled = false;
-      btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-    }
+    success.style.display = 'block';
+    form.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
+    form.querySelector('.contact-btn').style.display = 'none';
   }
 </script>
 
